@@ -1,0 +1,63 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Community Clinic</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>
+                    Community<span class="logo-accent">Clinic</span>
+                </span>
+            </div>
+            <!-- NAVIGATION -->
+            <nav class="sidebar-nav">
+                <a href="@Url.Action("Index", "PatientDashboard")"
+                   class="sidebar-link @(ViewBag.ActivePage == "Dashboard" ? "active" : "")">
+                    <i class="fa-solid fa-gauge"></i>
+                    Dashboard
+                </a>
+                <a href="@Url.Action("Book", "Appointment")"
+                   class="sidebar-link @(ViewBag.ActivePage == "Book" ? "active" : "")">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    Book Appointment
+                </a>
+                <a href="@Url.Action("MyAppointments", "Appointment")"
+                   class="sidebar-link @(ViewBag.ActivePage == "MyAppointments" ? "active" : "")">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    My Appointments
+                </a>
+            </nav>
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+                <a href="@Url.Action("Login", "Account")"
+                   class="sidebar-link logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Log Out
+                </a>
+            </div>
+        </aside>
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="dashboard-main">
+            @RenderBody()
+        </main>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/home.js"></script>
+    <script src="~/Scripts/dashboard.js"></script>
+</body>
+</html>

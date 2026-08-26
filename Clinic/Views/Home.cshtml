@@ -1,0 +1,110 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">Community<span>Clinic</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <a href="@Url.Action("Login", "Account")" class="btn btn-outline">Login</a>
+            <a href="@Url.Action("Register", "Account")" class="btn btn-filled">Register</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+    <h1>Your Health, <span>Simplified</span></h1>
+    <p>Book appointments, view schedules, and manage your visits online — no more waiting in line at reception.</p>
+    <a href="@Url.Action("Register", "Account")" class="btn-large">Book an Appointment</a>
+    <div class="scroll-down"><span></span></div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="section fade-section" id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+        <div class="card">
+            <i class="fa-solid fa-calendar-check fa-2x" style="color:#0077b6;"></i>
+            <h3>Online Booking</h3>
+            <p>Schedule appointments with doctors and nurses in a few clicks.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-user-doctor fa-2x" style="color:#0077b6;"></i>
+            <h3>Doctor Schedules</h3>
+            <p>View available doctors and their working hours in real time.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-bell fa-2x" style="color:#0077b6;"></i>
+            <h3>Reminders</h3>
+            <p>Automated reminders so you never miss a visit.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-notes-medical fa-2x" style="color:#0077b6;"></i>
+            <h3>Visit History</h3>
+            <p>Access your past visits and records anytime.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+<section class="section alt-bg fade-section" id="how">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Register</h3>
+            <p>Create your free patient account in seconds.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Choose a Doctor</h3>
+            <p>Browse available doctors and time slots.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Confirm Booking</h3>
+            <p>Get instant confirmation and reminders.</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>Visit the Clinic</h3>
+            <p>Show up at your scheduled time — no queueing.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT / FOOTER SECTION -->
+<footer class="footer fade-section" id="contact">
+    <div class="footer-content">
+        <div class="footer-col">
+            <h3>Community Clinic</h3>
+            <p>123 Main Street, Durban, South Africa</p>
+            <p>Open: Mon - Fri, 08:00 - 17:00</p>
+        </div>
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Phone: 031 123 4567</p>
+            <p>Email: info@communityclinic.co.za</p>
+        </div>
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; @DateTime.Now.Year Community Clinic. All rights reserved.
+    </div>
+</footer>

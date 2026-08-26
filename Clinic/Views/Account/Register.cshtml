@@ -1,0 +1,929 @@
+﻿@model Clinic.Models.RegisterViewModel
+
+@{
+    ViewBag.Title = "Patient Registration";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .auth-topnav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 40px;
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: relative;
+        z-index: 10;
+    }
+
+    .auth-topnav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 700;
+        color: #023e8a;
+        text-decoration: none;
+    }
+
+        .auth-topnav-logo i {
+            color: #0077b6;
+        }
+
+        .auth-topnav-logo span {
+            color: #00b4d8;
+        }
+
+    .auth-topnav-links {
+        display: flex;
+        gap: 26px;
+    }
+
+        .auth-topnav-links a {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #344054;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.25s ease;
+        }
+
+            .auth-topnav-links a:hover {
+                color: #0077b6;
+            }
+
+    .register-split {
+        display: flex;
+        min-height: calc(100vh - 68px);
+    }
+
+    .register-visual {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 50px;
+        color: white;
+        background: linear-gradient(145deg, #023e8a, #0077b6 55%, #00a6a6);
+    }
+
+    .register-visual-pattern {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,0.18) 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+        opacity: 0.5;
+    }
+
+    .register-visual::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        top: -120px;
+        left: -120px;
+    }
+
+    .register-visual::after {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        bottom: -100px;
+        right: -80px;
+    }
+
+    .register-visual-content {
+        position: relative;
+        z-index: 2;
+        max-width: 420px;
+    }
+
+    .clinic-icon-large {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 20px;
+        animation: pulseIcon 3s ease-in-out infinite;
+    }
+
+    @@keyframes pulseIcon {
+        0%, 100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.08);
+        }
+    }
+
+    .register-visual-content h2 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+        .register-visual-content h2 span {
+            color: #caf0f8;
+        }
+
+    .register-visual-content > p {
+        color: #e0f4f7;
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    .register-benefits {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+        .register-benefits li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            transition: transform 0.25s ease;
+        }
+
+            .register-benefits li:hover {
+                transform: translateX(6px);
+            }
+
+        .register-benefits i {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+    .register-stats {
+        display: flex;
+        gap: 26px;
+        margin-top: 34px;
+        padding-top: 26px;
+        border-top: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .register-stat {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .register-stat strong {
+            font-size: 22px;
+        }
+
+        .register-stat span {
+            font-size: 11px;
+            color: #dff7f7;
+            margin-top: 2px;
+        }
+
+    .register-form-panel {
+        flex: 1.15;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 20px;
+        background: #f7fbfc;
+        overflow-y: auto;
+    }
+
+        .register-form-panel .register-container {
+            box-shadow: none;
+            margin: 0;
+        }
+
+    @@media (max-width: 900px) {
+        .register-visual {
+            display: none;
+        }
+
+        .auth-topnav {
+            padding: 14px 20px;
+        }
+
+        .register-form-panel {
+            padding: 40px 15px;
+        }
+    }
+</style>
+
+<div class="register-page">
+
+    <header class="auth-topnav">
+        <a href="@Url.Action("Index", "Home")" class="auth-topnav-logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            Community<span>Clinic</span>
+        </a>
+        <nav class="auth-topnav-links">
+            <a href="@Url.Action("Index", "Home")">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="@Url.Action("Login", "Account")">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+        </nav>
+    </header>
+
+    <div class="register-split">
+
+        <!-- LEFT VISUAL PANEL -->
+        <div class="register-visual">
+
+            <div class="register-visual-pattern"></div>
+
+            <div class="register-visual-content">
+
+                <div class="clinic-icon-large">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <h2>Community<span>Clinic</span></h2>
+
+                <p>Quality healthcare made simple, for everyone.</p>
+
+                <ul class="register-benefits">
+                    <li>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Book appointments in minutes
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-shield-heart"></i>
+                        Your information stays private and secure
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-user-doctor"></i>
+                        Access qualified doctors and nurses
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-bell"></i>
+                        Get reminders so you never miss a visit
+                    </li>
+                </ul>
+
+                <div class="register-stats">
+                    <div class="register-stat">
+                        <strong>500+</strong>
+                        <span>PATIENTS REGISTERED</span>
+                    </div>
+                    <div class="register-stat">
+                        <strong>15+</strong>
+                        <span>DOCTORS &amp; NURSES</span>
+                    </div>
+                    <div class="register-stat">
+                        <strong>24/7</strong>
+                        <span>ONLINE BOOKING</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+        <div class="register-form-panel">
+
+            <div class="register-container">
+
+                <!-- HEADER -->
+                <div class="register-header">
+                    <div class="clinic-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <h1>Join <span>CommunityClinic</span></h1>
+
+                    <p>
+                        Create your patient account to book appointments,
+                        manage your visits and access your clinic information.
+                    </p>
+                </div>
+
+
+                <!-- REGISTRATION FORM -->
+                @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { id = "registerForm" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+
+                    <!-- =========================
+                         PERSONAL INFORMATION
+                         ========================= -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+                            <i class="fa-solid fa-user"></i>
+                            <div>
+                                <h2>Personal Information</h2>
+                                <p>Tell us a little about yourself.</p>
+                            </div>
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.FirstName, "First Name")
+                                @Html.TextBoxFor(
+                                    m => m.FirstName,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter your first name"
+                                    }
+                                )
+                                @Html.ValidationMessageFor(
+                                    m => m.FirstName,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+                            </div>
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.LastName, "Last Name")
+                                @Html.TextBoxFor(
+                                    m => m.LastName,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Enter your surname"
+                                    }
+                                )
+                                @Html.ValidationMessageFor(
+                                    m => m.LastName,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.DateOfBirth, "Date of Birth")
+                                @Html.TextBoxFor(
+                                    m => m.DateOfBirth,
+                                    "{0:yyyy-MM-dd}",
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "date"
+                                    }
+                                )
+                                @Html.ValidationMessageFor(
+                                    m => m.DateOfBirth,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+                            </div>
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Gender, "Gender")
+
+                                @Html.DropDownListFor(
+                                    m => m.Gender,
+                                    new SelectList(new[]
+                                    {
+                                        "Female",
+                                        "Male",
+                                        "Other",
+                                        "Prefer not to say"
+                                    }),
+                                    "Select gender",
+                                    new { @class = "form-control" }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.Gender,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            @Html.LabelFor(
+                                m => m.IDNumber,
+                                "South African ID / Passport Number"
+                            )
+
+                            @Html.TextBoxFor(
+                                m => m.IDNumber,
+                                new
+                                {
+                                    @class = "form-control",
+                                    placeholder = "Enter your ID or passport number",
+                                    maxlength = "20"
+                                }
+                            )
+
+                            <small class="form-help">
+                                Your identification number is used to help prevent duplicate patient records.
+                            </small>
+
+                            @Html.ValidationMessageFor(
+                                m => m.IDNumber,
+                                "",
+                                new { @class = "field-error" }
+                            )
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================
+                         CONTACT INFORMATION
+                         ========================= -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+                            <i class="fa-solid fa-address-book"></i>
+                            <div>
+                                <h2>Contact Information</h2>
+                                <p>How can the clinic contact you?</p>
+                            </div>
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.Email,
+                                    "Email Address"
+                                )
+
+                                @Html.TextBoxFor(
+                                    m => m.Email,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "email",
+                                        placeholder = "you@example.com"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.Email,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.PhoneNumber,
+                                    "Mobile Number"
+                                )
+
+                                @Html.TextBoxFor(
+                                    m => m.PhoneNumber,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "tel",
+                                        placeholder = "e.g. 082 123 4567"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.PhoneNumber,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            @Html.LabelFor(
+                                m => m.Address,
+                                "Residential Address"
+                            )
+
+                            @Html.TextAreaFor(
+                                m => m.Address,
+                                new
+                                {
+                                    @class = "form-control textarea",
+                                    rows = "3",
+                                    placeholder = "Enter your residential address"
+                                }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                m => m.Address,
+                                "",
+                                new { @class = "field-error" }
+                            )
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(m => m.City, "City")
+
+                                @Html.TextBoxFor(
+                                    m => m.City,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "e.g. Durban"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.City,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.Province,
+                                    "Province"
+                                )
+
+                                @Html.DropDownListFor(
+                                    m => m.Province,
+                                    new SelectList(new[]
+                                    {
+                                        "Eastern Cape",
+                                        "Free State",
+                                        "Gauteng",
+                                        "KwaZulu-Natal",
+                                        "Limpopo",
+                                        "Mpumalanga",
+                                        "Northern Cape",
+                                        "North West",
+                                        "Western Cape"
+                                    }),
+                                    "Select province",
+                                    new { @class = "form-control" }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.Province,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.PostalCode,
+                                    "Postal Code"
+                                )
+
+                                @Html.TextBoxFor(
+                                    m => m.PostalCode,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "e.g. 4001",
+                                        maxlength = "10"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.PostalCode,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================
+                         EMERGENCY CONTACT
+                         ========================= -->
+
+                    <div class="form-section emergency-section">
+
+                        <div class="section-heading">
+
+                            <i class="fa-solid fa-truck-medical"></i>
+
+                            <div>
+                                <h2>Emergency Contact</h2>
+                                <p>
+                                    Someone the clinic can contact in an emergency.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.EmergencyContactName,
+                                    "Full Name"
+                                )
+
+                                @Html.TextBoxFor(
+                                    m => m.EmergencyContactName,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Emergency contact's name"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.EmergencyContactName,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.EmergencyContactPhone,
+                                    "Phone Number"
+                                )
+
+                                @Html.TextBoxFor(
+                                    m => m.EmergencyContactPhone,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        type = "tel",
+                                        placeholder = "e.g. 082 123 4567"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.EmergencyContactPhone,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            @Html.LabelFor(
+                                m => m.EmergencyContactRelationship,
+                                "Relationship"
+                            )
+
+                            @Html.DropDownListFor(
+                                m => m.EmergencyContactRelationship,
+                                new SelectList(new[]
+                                {
+                                    "Parent",
+                                    "Guardian",
+                                    "Spouse",
+                                    "Sibling",
+                                    "Child",
+                                    "Relative",
+                                    "Friend",
+                                    "Other"
+                                }),
+                                "Select relationship",
+                                new { @class = "form-control" }
+                            )
+
+                            @Html.ValidationMessageFor(
+                                m => m.EmergencyContactRelationship,
+                                "",
+                                new { @class = "field-error" }
+                            )
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================
+                         ACCOUNT SECURITY
+                         ========================= -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <div>
+                                <h2>Account Security</h2>
+                                <p>Create a secure password for your account.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.Password,
+                                    "Password"
+                                )
+
+                                <div class="password-wrapper">
+
+                                    @Html.PasswordFor(
+                                        m => m.Password,
+                                        new
+                                        {
+                                            @class = "form-control",
+                                            placeholder = "Create a password",
+                                            id = "passwordField"
+                                        }
+                                    )
+
+                                    <i class="fa-solid fa-eye toggle-password"
+                                       onclick="toggleRegisterPassword('passwordField', 'passwordIcon')"
+                                       id="passwordIcon">
+                                    </i>
+
+                                </div>
+
+                                <small class="form-help">
+                                    Use at least 8 characters with a combination of letters and numbers.
+                                </small>
+
+                                @Html.ValidationMessageFor(
+                                    m => m.Password,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(
+                                    m => m.ConfirmPassword,
+                                    "Confirm Password"
+                                )
+
+                                @Html.PasswordFor(
+                                    m => m.ConfirmPassword,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        placeholder = "Confirm your password",
+                                        id = "confirmPasswordField"
+                                    }
+                                )
+
+                                @Html.ValidationMessageFor(
+                                    m => m.ConfirmPassword,
+                                    "",
+                                    new { @class = "field-error" }
+                                )
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="terms-box">
+
+                        <label class="terms-label">
+
+                            <input type="checkbox"
+                                   id="agreeTerms"
+                                   required />
+
+                            <span>
+                                I confirm that the information provided is accurate
+                                and I understand that my information will be used
+                                for the purpose of providing healthcare services.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit"
+                            class="register-button"
+                            id="registerButton">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Create Patient Account
+
+                    </button>
+
+
+                    <div class="login-link">
+
+                        Already have an account?
+
+                        <a href="@Url.Action("Login", "Account")">
+                            Log in here
+                        </a>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function toggleRegisterPassword(fieldId, iconId) {
+
+        var field = document.getElementById(fieldId);
+        var icon = document.getElementById(iconId);
+
+        if (field.type === "password") {
+
+            field.type = "text";
+
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+
+        } else {
+
+            field.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+
+        }
+    }
+
+</script>

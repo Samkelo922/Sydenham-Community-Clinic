@@ -1,0 +1,553 @@
+﻿@model Clinic.Models.LoginViewModel
+
+@{
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Community Clinic | Login</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <link rel="stylesheet"
+          href="@Url.Content("~/Content/Site.css")" />
+
+</head>
+
+<body>
+
+    <div class="clinic-login-page">
+
+        <!-- Background decoration -->
+        <div class="background-shape background-shape-one"></div>
+        <div class="background-shape background-shape-two"></div>
+
+        <div class="background-dots dots-top"></div>
+        <div class="background-dots dots-bottom"></div>
+
+
+        <!-- Language selector -->
+        <div class="language-selector">
+
+            <button type="button"
+                    class="language-button"
+                    onclick="toggleLanguageMenu()">
+
+                <i class="fa-solid fa-globe"></i>
+
+                <span id="currentLanguage">
+                    English
+                </span>
+
+                <i class="fa-solid fa-chevron-down language-arrow"></i>
+
+            </button>
+
+
+            <div class="language-menu" id="languageMenu">
+
+                <button type="button"
+                        onclick="changeLanguage('en')"
+                        id="englishOption">
+
+                    <span>🇬🇧</span>
+                    English
+
+                </button>
+
+                <button type="button"
+                        onclick="changeLanguage('zu')"
+                        id="zuluOption">
+
+                    <span>🇿🇦</span>
+                    isiZulu
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Header -->
+        <header class="clinic-login-header">
+
+            <div class="clinic-brand">
+
+                <div class="clinic-logo">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+                <div>
+
+                    <div class="clinic-name">
+                        Community
+                    </div>
+
+                    <div class="clinic-name clinic-name-second">
+                        Clinic
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="login-heading">
+
+                <h1 data-en="Welcome Back"
+                    data-zu="Siyakwamukela Futhi">
+                    Welcome Back
+                </h1>
+
+                <p data-en="Sign in to access your dashboard"
+                   data-zu="Ngena ukuze ufinyelele ideshibhodi yakho">
+                    Sign in to access your dashboard
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- Role selector -->
+        <div class="role-selector">
+
+            <button type="button"
+                    class="role-tab active"
+                    data-role="Patient"
+                    onclick="selectRole('Patient')">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span data-en="Patient"
+                      data-zu="Isiguli">
+                    Patient
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="role-tab"
+                    data-role="Doctor"
+                    onclick="selectRole('Doctor')">
+
+                <i class="fa-solid fa-user-doctor"></i>
+
+                <span data-en="Doctor"
+                      data-zu="Udokotela">
+                    Doctor
+                </span>
+
+            </button>
+
+
+            <button type="button"
+                    class="role-tab"
+                    data-role="Admin"
+                    onclick="selectRole('Admin')">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span data-en="Admin"
+                      data-zu="Umphathi">
+                    Admin
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Login card -->
+        <div class="login-card-wrapper">
+
+            <div class="login-card-side login-card-side-left"></div>
+
+            <div class="login-card-side login-card-side-right"></div>
+
+
+            <div class="login-card">
+
+                <div id="flipCardInner"
+                     class="login-card-inner">
+
+                    <div class="login-card-content">
+
+
+                        <!-- Role icon -->
+                        <div class="role-main-icon"
+                             id="roleIcon">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+
+                        <!-- Heading -->
+                        <div class="auth-header">
+
+                            <h2 id="roleTitle">
+                                <span>Patient</span> Login
+                            </h2>
+
+                            <p id="roleSubtitle">
+                                Access your appointments and health records
+                            </p>
+
+                        </div>
+
+
+                        @using (Html.BeginForm(
+                            "Login",
+                            "Account",
+                            FormMethod.Post,
+                            new { id = "loginForm" }))
+                        {
+
+                            @Html.AntiForgeryToken()
+
+
+                            <!-- Important -->
+                            <input type="hidden"
+                                   id="roleInput"
+                                   name="Role"
+                                   value="Patient" />
+
+
+                            @Html.ValidationSummary(
+                                true,
+                                "",
+                                new { @class = "text-danger validation-summary" }
+                            )
+
+
+                            <!-- Email -->
+                            <div class="clinic-form-group">
+
+                                <label class="clinic-label"
+                                       for="Email"
+                                       data-en="Email Address"
+                                       data-zu="Ikheli le-imeyili">
+
+                                    Email Address
+
+                                </label>
+
+
+                                <div class="input-container">
+
+                                    <i class="fa-regular fa-envelope input-icon"></i>
+
+                                    @Html.TextBoxFor(
+                                        m => m.Email,
+                                        new
+                                        {
+                                            @class = "clinic-input",
+                                            id = "Email",
+                                            placeholder = "Enter your email",
+                                            autocomplete = "email"
+                                        }
+                                    )
+
+                                </div>
+
+
+                                @Html.ValidationMessageFor(
+                                    m => m.Email,
+                                    "",
+                                    new { @class = "text-danger" }
+                                )
+
+                            </div>
+
+
+                            <!-- Password -->
+                            <div class="clinic-form-group">
+
+                                <label class="clinic-label"
+                                       for="passwordField"
+                                       data-en="Password"
+                                       data-zu="Iphasiwedi">
+
+                                    Password
+
+                                </label>
+
+
+                                <div class="input-container">
+
+                                    <i class="fa-solid fa-lock input-icon"></i>
+
+
+                                    @Html.PasswordFor(
+                                        m => m.Password,
+                                        new
+                                        {
+                                            @class = "clinic-input password-input",
+                                            id = "passwordField",
+                                            placeholder = "Enter your password",
+                                            autocomplete = "current-password"
+                                        }
+                                    )
+
+
+                                    <button type="button"
+                                            class="password-toggle"
+                                            onclick="togglePassword()">
+
+                                        <i class="fa-regular fa-eye"
+                                           id="toggleIcon">
+                                        </i>
+
+                                    </button>
+
+                                </div>
+
+
+                                @Html.ValidationMessageFor(
+                                    m => m.Password,
+                                    "",
+                                    new { @class = "text-danger" }
+                                )
+
+                            </div>
+
+
+                            <!-- Options -->
+                            <div class="login-options">
+
+                                <label class="remember-option">
+
+                                    @Html.CheckBoxFor(
+                                        m => m.RememberMe
+                                    )
+
+                                    <span data-en="Remember me"
+                                          data-zu="Ngikhumbule">
+
+                                        Remember me
+
+                                    </span>
+
+                                </label>
+
+
+                                <a href="@Url.Action(
+                                    "ForgotPassword",
+                                    "Account")"
+                                   data-en="Forgot password?"
+                                   data-zu="Ukhohlwe iphasiwedi?">
+
+                                    Forgot password?
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- Login button -->
+                            <button type="submit"
+                                    class="login-button">
+
+                                <span>
+
+                                    <span data-en="Login as"
+                                          data-zu="Ngena njengo">
+
+                                        Login as
+
+                                    </span>
+
+                                    <span id="roleButtonText">
+                                        Patient
+                                    </span>
+
+                                </span>
+
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
+                        }
+
+
+                        <!-- Register -->
+                        <div class="register-section">
+
+                            <div class="register-divider">
+
+                                <span data-en="or"
+                                      data-zu="noma">
+
+                                    or
+
+                                </span>
+
+                            </div>
+
+
+                            <p>
+
+                                <span data-en="Don't have an account?"
+                                      data-zu="Awunayo i-akhawunti?">
+
+                                    Don't have an account?
+
+                                </span>
+
+
+                                <a href="@Url.Action(
+                                    "Register",
+                                    "Account")"
+                                   data-en="Register here"
+                                   data-zu="Bhalisa lapha">
+
+                                    Register here
+
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Feature section -->
+        <div class="clinic-features">
+
+
+            <!-- Secure -->
+            <div class="clinic-feature">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                </div>
+
+                <div>
+
+                    <strong data-en="Secure & Private"
+                            data-zu="Kuphephile futhi Kuyimfihlo">
+
+                        Secure & Private
+
+                    </strong>
+
+                    <span data-en="Your data is safe with us"
+                          data-zu="Idatha yakho iphephile kithi">
+
+                        Your data is safe with us
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- 24/7 -->
+            <div class="clinic-feature">
+
+                <div class="feature-icon">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                </div>
+
+                <div>
+
+                    <strong data-en="24/7 Access"
+                            data-zu="Ukufinyelela 24/7">
+
+                        24/7 Access
+
+                    </strong>
+
+                    <span data-en="Access services anytime"
+                          data-zu="Finyelela izinsizakalo noma nini">
+
+                        Access services anytime
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quality -->
+            <div class="clinic-feature">
+
+                <div class="feature-icon">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </div>
+
+                <div>
+
+                    <strong data-en="Quality Care"
+                            data-zu="Ukunakekelwa Okuseqophelweni">
+
+                        Quality Care
+
+                    </strong>
+
+                    <span data-en="We care about your health"
+                          data-zu="Siyakukhathalela impilo yakho">
+
+                        We care about your health
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="clinic-login-footer">
+
+            <span>
+                © @DateTime.Now.Year Community Clinic
+            </span>
+
+            <span>•</span>
+
+            <span data-en="Healthcare made simpler"
+                  data-zu="Ukunakekelwa kwezempilo kwenziwe lula">
+
+                Healthcare made simpler
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <script src="@Url.Content("~/Scripts/home.js")"></script>
+
+</body>
+</html>

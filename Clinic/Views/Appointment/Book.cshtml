@@ -1,0 +1,87 @@
+﻿@model Clinic.Models.BookAppointmentViewModel
+@{
+    ViewBag.Title = "Book Appointment";
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+<div class="dashboard-header">
+    <h1>Book an <span>Appointment</span></h1>
+    <p>Select a doctor, choose a date and time, then confirm your booking.</p>
+</div>
+
+@using (Html.BeginForm("Book", "Appointment", FormMethod.Post, new { id = "bookingForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+    <!-- STEP 1: DOCTOR SELECTION -->
+    <div class="booking-section">
+        <h2><span class="step-badge">1</span> Select a Doctor</h2>
+
+        <div class="doctor-grid">
+            @foreach (var doc in Model.Doctors)
+            {
+                <label class="doctor-card">
+                    <input type="radio" name="SelectedDoctorId" value="@doc.DoctorId" class="doctor-radio" />
+                    <span class="doctor-avatar">@doc.Initials</span>
+                    <h3>@doc.FullName</h3>
+                    <p class="doctor-specialty">@doc.Specialty</p>
+                    <p class="doctor-bio">@doc.Bio</p>
+                    <span class="doctor-check"><i class="fa-solid fa-circle-check"></i></span>
+                </label>
+            }
+        </div>
+    </div>
+
+    <!-- STEP 2: DATE + TIME -->
+    <div class="booking-section">
+        <h2><span class="step-badge">2</span> Choose Date & Time</h2>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.SelectedDate, "Appointment Date")
+            @Html.TextBoxFor(m => m.SelectedDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", id = "appointmentDate" })
+            @Html.ValidationMessageFor(m => m.SelectedDate, "", new { @class = "field-error" })
+        </div>
+
+        <p class="slot-label">Available Time Slots (8:00 AM – 5:00 PM)</p>
+
+        <div class="slot-grid">
+            @foreach (var slot in Model.AvailableSlots)
+            {
+                bool isBooked = Model.BookedSlots.Contains(slot);
+
+                <label class="slot-item @(isBooked ? "slot-taken" : "")">
+                    <input type="radio" name="SelectedTime" value="@slot" class="slot-radio" @(isBooked ? "disabled" : "") />
+                    <span>@slot</span>
+                </label>
+            }
+        </div>
+
+        @Html.ValidationMessageFor(m => m.SelectedTime, "", new { @class = "field-error" })
+    </div>
+
+    <!-- STEP 3: PRIORITY -->
+    <div class="booking-section">
+        <h2><span class="step-badge">3</span> Select Priority</h2>
+
+        <div class="priority-grid">
+            <label class="priority-card priority-normal">
+                <input type="radio" name="Priority" value="Normal" class="priority-radio" checked="checked" />
+                <i class="fa-solid fa-calendar-day"></i>
+                <h3>Normal</h3>
+                <p>Routine check-up or non-urgent consultation</p>
+            </label>
+
+            <label class="priority-card priority-emergency">
+                <input type="radio" name="Priority" value="Emergency" class="priority-radio" />
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Emergency</h3>
+                <p>Urgent medical concern needing prompt attention</p>
+            </label>
+        </div>
+    </div>
+
+    <button type="submit" class="booking-submit">
+        <i class="fa-solid fa-check"></i> Confirm Appointment
+    </button>
+}
